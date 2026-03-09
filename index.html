@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IdeaSpark - Startup Idea Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400&display=swap');
+
+        * {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .code-text {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .spark-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+        }
+
+        .glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .button-hover {
+            transition: all 0.3s ease;
+        }
+
+        .button-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.4);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .star-icon {
+            transition: all 0.2s ease;
+        }
+
+        .star-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .star-icon.filled {
+            color: #fbbf24;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-ai {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-fintech {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-web3 {
+            background-color: #fce7f3;
+            color: #831843;
+        }
+
+        .badge-health {
+            background-color: #fecaca;
+            color: #7c2d12;
+        }
+
+        .badge-education {
+            background-color: #fed7aa;
+            color: #7c2d12;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="spark-gradient text-white py-12 shadow-lg">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="text-4xl">✨</span>
+                    <h1 class="text-4xl font-bold">IdeaSpark</h1>
+                </div>
+                <p class="text-blue-100">Generate breakthrough startup ideas powered by category combinations</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-6xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Generator Section -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg shadow-md p-8 card-hover">
+                        <h2 class="text-2xl font-bold text-slate-900 mb-6">Generate Idea</h2>
+                        
+                        <!-- Categories -->
+                        <div class="mb-8">
+                            <h3 class="text-sm font-semibold text-slate-700 mb-3 uppercase tracking-wide">Categories</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="category-btn px-4 py-2 rounded-lg border-2 border-slate-200 text-slate-700 font-medium hover:border-blue-400 hover:bg-blue-50 transition-all" data-category="AI">
+                                    🤖 AI
+                                </button>
+                                <button class="category-btn px-4 py-2 rounded-lg border-2 border-slate-200 text-slate-700 font-medium hover:border-blue-400 hover:bg-blue-50 transition-all" data-category="Fintech">
+                                    💰 Fintech
+                                </button>
+                                <button class="category-btn px-4 py-2 rounded-lg border-2 border-slate-200 text-slate-700 font-medium hover:border-blue-400 hover:bg-blue-50 transition-all" data-category="Web3">
+                                    ⛓️ Web3
+                                </button>
+                                <button class="category-btn px-4 py-2 rounded-lg border-2 border-slate-200 text-slate-700 font-medium hover:border-blue-400 hover:bg-blue-50 transition-all" data-category="Health">
+                                    🏥 Health
+                                </button>
+                                <button class="category-btn px-4 py-2 rounded-lg border-2 border-slate-200 text-slate-700 font-medium hover:border-blue-400 hover:bg-blue-50 transition-all" data-category="Education">
+                                    📚 Education
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button id="generateBtn" class="w-full spark-gradient text-white font-bold py-3 px-6 rounded-lg button-hover text-lg">
+                            ⚡ Generate Startup Idea
+                        </button>
+
+                        <!-- Current Idea -->
+                        <div id="ideaContainer" class="mt-8"></div>
+                    </div>
+                </div>
+
+                <!-- Saved Ideas Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg shadow-md p-6 sticky top-8">
+                        <h2 class="text-xl font-bold text-slate-900 mb-4">Saved Ideas</h2>
+                        <div id="savedList" class="space-y-2">
+                            <p class="text-slate-500 text-sm">No saved ideas yet. Star an idea to save it!</p>
+                        </div>
+                        <button id="clearBtn" class="w-full mt-6 bg-slate-100 text-slate-700 font-medium py-2 px-4 rounded-lg hover:bg-slate-200 transition-all text-sm" style="display: none;">
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-100 border-t border-slate-200 mt-16 py-8">
+            <div class="max-w-6xl mx-auto px-4 text-center text-slate-600 text-sm">
+                <p>IdeaSpark • Spark your next big idea</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
